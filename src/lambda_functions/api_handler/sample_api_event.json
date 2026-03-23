@@ -1,0 +1,16 @@
+{
+  "httpMethod": "GET",
+  "path": "/analytics/revenue-by-category",
+  "pathParameters": null,
+  "queryStringParameters": null,
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": null,
+  "isBase64Encoded": false,
+  "requestContext": {
+    "stage": "dev",
+    "resourcePath": "/analytics/revenue-by-category",
+    "httpMethod": "GET"
+  }
+}

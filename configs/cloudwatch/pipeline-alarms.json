@@ -1,0 +1,25 @@
+{
+  "alarms": [
+    {
+      "name": "ecommerce-lambda-s3-processor-errors",
+      "description": "Alarm when the S3 processor Lambda has any errors",
+      "cli_command": "aws cloudwatch put-metric-alarm --alarm-name ecommerce-lambda-s3-processor-errors --metric-name Errors --namespace AWS/Lambda --statistic Sum --period 300 --threshold 1 --comparison-operator GreaterThanOrEqualToThreshold --evaluation-periods 1 --dimensions Name=FunctionName,Value=ecommerce-s3-processor --alarm-actions arn:aws:sns:us-east-1:YOUR_ACCOUNT_ID:ecommerce-pipeline-alerts --treat-missing-data notBreaching"
+    },
+    {
+      "name": "ecommerce-lambda-s3-processor-duration",
+      "description": "Alarm when S3 processor Lambda takes more than 30 seconds",
+      "cli_command": "aws cloudwatch put-metric-alarm --alarm-name ecommerce-lambda-s3-processor-duration --metric-name Duration --namespace AWS/Lambda --statistic Average --period 300 --threshold 30000 --comparison-operator GreaterThanThreshold --evaluation-periods 1 --dimensions Name=FunctionName,Value=ecommerce-s3-processor --alarm-actions arn:aws:sns:us-east-1:YOUR_ACCOUNT_ID:ecommerce-pipeline-alerts --treat-missing-data notBreaching"
+    },
+    {
+      "name": "ecommerce-api-5xx-errors",
+      "description": "Alarm when the API returns any 5XX errors",
+      "cli_command": "aws cloudwatch put-metric-alarm --alarm-name ecommerce-api-5xx-errors --metric-name 5XXError --namespace AWS/ApiGateway --statistic Sum --period 300 --threshold 1 --comparison-operator GreaterThanOrEqualToThreshold --evaluation-periods 1 --dimensions Name=ApiName,Value=ecommerce-analytics-api --alarm-actions arn:aws:sns:us-east-1:YOUR_ACCOUNT_ID:ecommerce-pipeline-alerts --treat-missing-data notBreaching"
+    },
+    {
+      "name": "ecommerce-dynamodb-throttles",
+      "description": "Alarm when DynamoDB requests are being throttled",
+      "cli_command": "aws cloudwatch put-metric-alarm --alarm-name ecommerce-dynamodb-throttles --metric-name ThrottledRequests --namespace AWS/DynamoDB --statistic Sum --period 300 --threshold 1 --comparison-operator GreaterThanOrEqualToThreshold --evaluation-periods 1 --alarm-actions arn:aws:sns:us-east-1:YOUR_ACCOUNT_ID:ecommerce-pipeline-alerts --treat-missing-data notBreaching"
+    }
+  ],
+  "instructions": "Replace YOUR_ACCOUNT_ID with your AWS account ID. Replace us-east-1 with your region. Create the SNS topic 'ecommerce-pipeline-alerts' first and subscribe your email to it."
+}

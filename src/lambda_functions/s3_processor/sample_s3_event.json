@@ -1,0 +1,22 @@
+{
+  "Records": [
+    {
+      "eventVersion": "2.1",
+      "eventSource": "aws:s3",
+      "awsRegion": "ap-south-1",
+      "eventTime": "2024-06-15T12:00:00.000Z",
+      "eventName": "ObjectCreated:Put",
+      "s3": {
+        "bucket": {
+          "name": "shubham-ecommerce-raw",
+          "arn": "arn:aws:s3:::shubham-ecommerce-raw"
+        },
+        "object": {
+          "key": "raw/year=2024/month=06/day=15/orders_20240615_120000.csv",
+          "size": 2048,
+          "eTag": "abc123"
+        }
+      }
+    }
+  ]
+}

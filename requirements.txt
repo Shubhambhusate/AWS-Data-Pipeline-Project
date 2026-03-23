@@ -1,0 +1,12 @@
+# Data generation
+faker==28.4.1
+boto3==1.35.0
+
+# Data processing
+pandas==2.2.2
+
+# Testing
+pytest==8.3.2
+
+# Utilities
+python-dotenv==1.0.1
