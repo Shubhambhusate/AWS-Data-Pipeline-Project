@@ -410,7 +410,7 @@ For basic scheduling and AWS service events, the behavior is the same. New featu
 1. Go to **Alarms** → **All alarms** → **Create alarm**.
 2. Select **Select metric**.
 3. Choose **Lambda** → **By Function Name** → select your function → **Errors**.
-4. Set the condition: **Greater/Equal** threshold **0**, for **1** period(s) of **1** minute.
+4. Set the condition: **Greater/Equal** threshold **1**, for **1** period(s) of **1** minute.
 5. Configure actions: Create a new SNS topic or select existing. Add your email as a subscriber.
 6. Name the alarm (e.g., `ecommerce-s3-processor-errors`) and create it.
 7. Confirm the SNS subscription via the email AWS sends.
